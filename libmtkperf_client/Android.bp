@@ -56,6 +56,11 @@ cc_library_shared {
 
 cc_library_shared {
     name: "libperfctl_vendor",
+    // Devices shipping the stock library, which fpsgo needs
+    enabled: select(soong_config_variable("libmtkperf_client", "stock_perfctl"), {
+        true: false,
+        default: true,
+    }),
     vendor: true,
     srcs: ["perfctl_vendor.c"],
     shared_libs: ["liblog"],
